@@ -131,3 +131,5 @@ tr:nth-child(even) td{background:#fffaf0}
 }
 
 td{word-break:keep-all}
+.counter{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:10px;font-size:14px}
+.counter img{display:block}

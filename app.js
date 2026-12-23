@@ -253,6 +253,17 @@
 
   $('#siteTitle').textContent = SITE.title;
   $('#footText').innerHTML = `© ${new Date().getFullYear()} ${esc(SITE.school)}｜<a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>`;
+  // 瀏覽計數器（hits.sh）：上傳到 GitHub 後才開始計數；在自己電腦預覽（localhost、檔案開啟）不計。
+  (function counter() {
+    const h = location.hostname;
+    if (!h || h === 'localhost' || h.startsWith('127.')) return;
+    const key = h + location.pathname.replace(/index\.html$/, '').replace(/\/$/, '');
+    const q = 'view=today-total&label=today%20%2F%20total&color=e86e28&labelColor=5c3a24&style=flat-square';
+    const box = document.createElement('div'); box.className = 'counter';
+    box.innerHTML = `<span>網站瀏覽人次</span><a href="https://hits.sh/${key}/" target="_blank" rel="noopener" title="今日 / 累計">
+      <img src="https://hits.sh/${key}.svg?${q}" alt="網站瀏覽人次" height="20"></a>`;
+    $('.foot').appendChild(box);
+  })();
   window.addEventListener('hashchange', route);
   route();
   loadSheets().then(() => { if (SHEETS.vocab || SHEETS.measure) route(); });
